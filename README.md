@@ -13,7 +13,7 @@
 
 ---
 
-## 1. Executive Summary & Purpose
+# 1. Executive Summary & Purpose
 
 **VeriBrand AI** is an enterprise-grade pre-publication brand governance platform designed to ensure that marketing copy, promotional claims, and campaign graphics strictly adhere to verified product specifications and legal brand standards before publication.
 
