@@ -1,7 +1,7 @@
 # VeriBrand AI — Evidence-First Brand Governance Platform
 
 > **Enterprise Brand Governance & Pre-Publication Compliance Platform**  
-> **Developer:** Shusovan Dutta (`shusovandutta153@gmail.com`)  
+
 > **Architecture:** Distributed Hybrid Verification Engine (FastAPI + React + MongoDB)
 
 [![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.14-blue.svg)](https://www.python.org/)
@@ -9,11 +9,11 @@
 [![React](https://img.shields.io/badge/React-19.3-61DAFB.svg)](https://react.dev/)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind-v4-38B2AC.svg)](https://tailwindcss.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas%20%7C%20In--Memory-green.svg)](https://www.mongodb.com/)
-[![Tests](https://img.shields.io/badge/Tests-11%20Passed%20(100%25)-brightgreen.svg)]()
+[Contributing guide](CONTRIBUTING.md) · [Rule engine tests](backend/tests/test_rule_engine.py)
 
 ---
 
-# 1. Executive Summary & Purpose
+## 1. Executive Summary & Purpose
 
 **VeriBrand AI** is an enterprise-grade pre-publication brand governance platform designed to ensure that marketing copy, promotional claims, and campaign graphics strictly adhere to verified product specifications and legal brand standards before publication.
 
@@ -97,7 +97,8 @@ Unlike generic AI grammar checkers or text generators, VeriBrand AI implements a
 
 ### Step 1: Clone / Navigate to Workspace
 ```powershell
-cd "c:\Users\Shusovan Dutta\OneDrive\Desktop\varibrang ai"
+git clone https://github.com/shusovan-69/VeriBrand-AI.git
+cd VeriBrand-AI
 ```
 
 ### Step 2: Backend Setup
@@ -120,9 +121,11 @@ The backend API is now running at: `http://127.0.0.1:8081`
 API Swagger Documentation: `http://127.0.0.1:8081/docs`  
 Health check: `http://127.0.0.1:8081/health`
 
-### Step 3: Frontend Setup (in a separate terminal)
+### Step 3: Frontend Setup
+
+Open a second terminal in the cloned `VeriBrand-AI` folder.
 ```powershell
-cd "c:\Users\Shusovan Dutta\OneDrive\Desktop\varibrang ai\frontend"
+cd frontend
 
 # 1. Install frontend packages
 npm install
@@ -136,37 +139,17 @@ The frontend is now accessible at: `http://127.0.0.1:5173` (proxies/calls backen
 
 ## 5. Automated Tests Execution
 
-To execute the automated test suite verifying auth, the Section 7 demonstration, rule engine logic, self-approval prevention, and cross-workspace isolation:
+From the repository root, run the automated test suite verifying auth, the Section 7 demonstration, rule engine logic, self-approval prevention, and cross-workspace isolation:
 
 ```powershell
 .\venv\Scripts\python.exe -m pytest -v .\backend\tests
 ```
 
-**Test Suite Results:**
-```
-backend/tests/test_auth.py::test_register_and_login PASSED               [ 20%]
-backend/tests/test_rule_engine.py::test_section_7_master_demonstration PASSED [ 40%]
-backend/tests/test_rule_engine.py::test_compliant_draft PASSED           [ 60%]
-backend/tests/test_rule_engine.py::test_prohibited_terms_and_replacement PASSED [ 80%]
-backend/tests/test_workflow.py::test_end_to_end_workflow PASSED          [100%]
+Check the pytest summary for the current pass and failure counts. For a focused check, append `-k rule_engine` to the command above.
 
-======================== 11 passed in 4.88s ========================
-```
+## 6. Local demonstration accounts
 
----
-
-## 6. Pre-Configured Demonstration Accounts
-
-VeriBrand AI includes **1-click persona switching** on the Landing Page and Navbar:
-
-| Role | Name | Email | Password | Responsibilities |
-|---|---|---|---|---|
-| **Brand Admin** | Sarah Connor | `admin@veribrand.ai` | `AdminPass123!` | Manages brand rules, verified product specifications, bumps versions |
-| **Content Creator 1** | Alex Rivera | `creator@veribrand.ai` | `CreatorPass123!` | Submits copy & PDFs, inspects findings, submits revised revisions |
-| **Content Creator 2** | Elena Chen | `elena.creator@veribrand.ai` | `CreatorPass123!` | Submits wearable & lifestyle campaign copy |
-| **Reviewer** | Marcus Vance | `reviewer@veribrand.ai` | `ReviewerPass123!` | Audits evidence citations, resolves findings, requests changes, approves |
-
----
+Use the local accounts defined in [the seed script](backend/seed_data.py) for the walkthrough. Keep demo data separate from production. Use different accounts for drafting and reviewing.
 
 ## 7. End-to-End Verification Walkthrough
 
@@ -248,4 +231,4 @@ VeriBrand AI includes **1-click persona switching** on the Landing Page and Navb
 - [x] Reviewer can approve or request changes (self-approval blocked).
 - [x] Approved content marked "Ready to Publish".
 - [x] Dashboard statistics calculated dynamically from real database records.
-- [x] Automated test suite passes with 100% success rate.
+- [ ] Run the backend tests on the revision being evaluated.
